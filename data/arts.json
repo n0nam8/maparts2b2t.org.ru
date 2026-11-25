@@ -1861,6 +1861,13 @@
       "authors": ["DOTOR_FORCSCORP", "patriarhat"],
       "date": "11.26",
       "tags": ["people", "memes"]
+    },
+    {
+      "image": "0267.png",
+      "name": "Crimson Rise",
+      "authors": ["KroneX"],
+      "date": "01.24",
+      "tags": ["ads"]
     }
   ],
 
@@ -2424,6 +2431,14 @@
       "size": [1, 3],
       "date": "11.26",
       "tags": ["people"]
+    },
+    {
+      "image": "b071.png",
+      "name": "",
+      "authors": ["Vladvortex", "TheFullZooMi", "gazon"],
+      "size": [4, 6],
+      "date": "22.11.26",
+      "tags": []
     }
   ]
 }
