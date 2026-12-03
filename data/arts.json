@@ -1868,6 +1868,34 @@
       "authors": ["KroneX"],
       "date": "01.24",
       "tags": ["ads"]
+    },
+    {
+      "image": "0268.png",
+      "name": "emerald square",
+      "authors": ["Dudu"],
+      "date": "02.12.26",
+      "tags": ["color"]
+    },
+    {
+      "image": "0269.png",
+      "name": "red square (fire)",
+      "authors": ["Dudu"],
+      "date": "30.11.26",
+      "tags": ["color"]
+    },
+    {
+      "image": "0270.png",
+      "name": "green square (grass)",
+      "authors": ["Dudu"],
+      "date": "01.12.26",
+      "tags": ["color"]
+    },
+    {
+      "image": "0271.png",
+      "name": "Forza Horizon 6",
+      "authors": ["funnytall1"],
+      "date": "28.11.26",
+      "tags": []
     }
   ],
 
