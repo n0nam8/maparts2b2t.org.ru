@@ -219,14 +219,14 @@
     },
     {
       "image": "0032.png",
-      "name": "gray square",
+      "name": "gray square (stone)",
       "authors": ["Dudu"],
       "date": "02.12.26",
       "tags": ["color"]
     },
     {
       "image": "0033.png",
-      "name": "blue square",
+      "name": "blue square (water)",
       "authors": ["Twedis"],
       "date": "04.22",
       "tags": ["color"]
@@ -989,14 +989,14 @@
     },
 	{
       "image": "0142.png",
-      "name": "White square (snow)",
+      "name": "white square (snow)",
       "authors": ["ashvira"],
       "date": "06.22",
       "tags": ["color"]
     },
 	{
       "image": "0143.png",
-      "name": "White square (quartz)",
+      "name": "white square (quartz)",
       "authors": ["GoryGoraPlay_"],
       "date": "03.26",
       "tags": ["color"]
@@ -1787,7 +1787,7 @@
     },
 	{
       "image": "0256.png",
-      "name": "Lime square",
+      "name": "green square (light green)",
       "authors": ["_n0nam3_"],
       "date": "31.10.26",
       "tags": ["color"]
@@ -1871,7 +1871,7 @@
     },
     {
       "image": "0268.png",
-      "name": "emerald square",
+      "name": "green square (emerald)",
       "authors": ["Dudu"],
       "date": "02.12.26",
       "tags": ["color"]
@@ -1913,7 +1913,7 @@
     },
     {
       "image": "0274.png",
-      "name": "beige square",
+      "name": "beige square (sand)",
       "authors": ["Dudu"],
       "date": "02.12.26",
       "tags": ["color"]
@@ -1927,7 +1927,7 @@
     },
     {
       "image": "0276.png",
-      "name": "red square (netherack)",
+      "name": "red square (nether)",
       "authors": ["Dudu"],
       "date": "03.12.26",
       "tags": ["color"]
@@ -1976,9 +1976,16 @@
     },
     {
       "image": "0283.png",
-      "name": "brown square (soul sand)",
+      "name": "brown square (dirt)",
       "authors": ["Dudu"],
       "date": "04.12.26",
+      "tags": ["color"]
+    },
+    {
+      "image": "0284.png",
+      "name": "brown square",
+      "authors": ["Dudu"],
+      "date": "05.12.26",
       "tags": ["color"]
     }
   ],
