@@ -183,6 +183,13 @@
       "tags": ["ads"]
     },
     {
+      "image": "0027.png",
+      "name": "frog in fire",
+      "authors": ["TheFullZooMi"],
+      "date": "08.12.26",
+      "tags": ["memes", "animals"]
+    },
+    {
       "image": "0030.png",
       "name": "Архив 2.0",
       "authors": ["_n0nam3_"],
@@ -2608,6 +2615,30 @@
       "size": [1, 2],
       "date": "",
       "tags": ["anime"]
+    },
+    {
+      "image": "b080.png",
+      "name": "Ame",
+      "authors": ["K1GC"],
+      "size": [2, 2],
+      "date": "12.26",
+      "tags": ["anime"]
+    },
+    {
+      "image": "b081.png",
+      "name": "",
+      "authors": ["TheFullZooMi"],
+      "size": [3, 3],
+      "date": "08.12.26",
+      "tags": ["anime"]
+    },
+    {
+      "image": "b082.png",
+      "name": "IKEA",
+      "authors": ["Bad_playerG"],
+      "size": [2, 1],
+      "date": "12.26",
+      "tags": []
     }
   ]
 }
