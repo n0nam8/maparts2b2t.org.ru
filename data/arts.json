@@ -190,6 +190,13 @@
       "tags": ["memes", "animals"]
     },
     {
+      "image": "0028.png",
+      "name": "",
+      "authors": ["twincc", "EsdeD12"],
+      "date": "12.26",
+      "tags": ["memes"]
+    },
+    {
       "image": "0030.png",
       "name": "Архив 2.0",
       "authors": ["_n0nam3_"],
@@ -2639,6 +2646,22 @@
       "size": [2, 1],
       "date": "12.26",
       "tags": []
+    },
+    {
+      "image": "b083.png",
+      "name": "MiKUSABBATH",
+      "authors": ["K1GC"],
+      "size": [2, 2],
+      "date": "09.12.26",
+      "tags": ["anime"]
+    },
+    {
+      "image": "b084.png",
+      "name": "Asuka langley",
+      "authors": ["zeref666"],
+      "size": [1, 2],
+      "date": "12.26",
+      "tags": ["nsfw", "anime"]
     }
   ]
 }
