@@ -80,7 +80,7 @@ button.danger { background: var(--red); border-color: var(--red); color: #fff; }
 
 .art { display: grid; grid-template-columns: 168px 1fr; gap: 14px; }
 .thumb {
-  display: grid; place-items: center; width: 168px; height: 168px;
+  display: flex; align-items: center; justify-content: center; width: 168px; height: 168px; overflow: hidden;
   background: var(--bg); border: 1px solid var(--bd);
 }
 .thumb img { max-width: 100%; max-height: 100%; image-rendering: pixelated; }
@@ -111,6 +111,7 @@ button.danger { background: var(--red); border-color: var(--red); color: #fff; }
   position: absolute; left: -1px; right: -1px; top: 100%; z-index: 30; max-height: 240px; overflow: auto;
   background: var(--sf); border: 1px solid var(--ac); box-shadow: 0 8px 24px #0006;
 }
+.sug.up { top: auto; bottom: 100%; }
 .sug div { display: flex; justify-content: space-between; gap: 12px; padding: 6px 10px; cursor: pointer; }
 .sug div.on, .sug div:hover { background: var(--bd); }
 
@@ -120,6 +121,7 @@ button.danger { background: var(--red); border-color: var(--red); color: #fff; }
   position: absolute; top: calc(100% + 4px); left: 0; z-index: 30; min-width: 200px; max-height: 300px; padding: 8px; overflow: auto;
   background: var(--sf); border: 1px solid var(--bd); box-shadow: 0 8px 24px #0006;
 }
+.pop.up { top: auto; bottom: calc(100% + 4px); }
 .pop label { display: flex; align-items: center; gap: 8px; padding: 4px 6px; cursor: pointer; white-space: nowrap; }
 .pop label:hover { background: var(--bd); }
 .pop input { width: auto; margin: 0; }
@@ -206,11 +208,13 @@ label.chk input { width: auto; margin: 0; }
   </details>
 
   <section class="card" id="sum"></section>
+  <div class="mu" id="status" style="margin: -8px 0 16px"></div>
 
   <div class="bar">
     <span class="mu" id="barInfo"></span>
     <span class="grow"></span>
-    <button class="primary" id="dlJson">Скачать arts.json</button>
+    <button class="primary" id="dlData">Скачать всё</button>
+    <button id="dlJson">Скачать arts.json</button>
     <button id="dlAll">Скачать все рендеры</button>
     <button id="dlRen">Скачать только переименованные</button>
   </div>
@@ -239,6 +243,7 @@ const S = {
   after: '\r\n',
   layout: null,
   from: 'site',
+  loaded: false,
   fileName: '',
   sortAll: false,
   renumber: true,
@@ -260,11 +265,10 @@ function h(tag, props, ...kids) {
   return el;
 }
 
-
 function parseDate(text) {
   const t = text.trim();
   if (!t) return {value: ''};
-  const p = t.split(/[.\-/\s]+/).filter(Boolean);
+  const p = t.split(/[.,\-/\s]+/).filter(Boolean);
   if (p.length < 2 || p.length > 3 || p.some(x => !/^\d+$/.test(x))) return {error: 'Формат: дд.мм.гггг или мм.гггг'};
   const y = p[p.length - 1];
   const m = +p[p.length - 2];
@@ -283,7 +287,6 @@ function dateKey(s) {
 }
 
 const cmpDate = (x, y) => x[0] - y[0] || x[1] - y[1] || (!x[2] - !y[2]) || x[2] - y[2];
-
 
 const isSmall = a => {
   const s = sizeOf(a);
@@ -319,7 +322,6 @@ function assignNumbers(taken, wants) {
   return res;
 }
 
-
 const infoRank = a => INFO_ORDER.indexOf((a.authors.length ? 'a' : '') + (a.name.trim() ? 'n' : '') + (a.tags.length ? 't' : ''));
 const area = a => {
   const s = sizeOf(a);
@@ -348,7 +350,6 @@ function sortCmp(big, order) {
     return order.get(a) - order.get(b);
   };
 }
-
 
 function scanLayout(text) {
   const n = text.length;
@@ -495,7 +496,6 @@ function save(blob, name) {
   setTimeout(() => URL.revokeObjectURL(a.href), 4000);
 }
 
-
 function makeArt(group, raw, src) {
   const image = String(raw.image ?? '');
   const m = /^(.*?)(?:\.([^.]*))?$/.exec(image);
@@ -541,6 +541,7 @@ function setData(text, from, fileName) {
   S.after = layout ? layout.after : /\n$/.test(text) ? S.eol : '';
   S.from = from;
   S.fileName = fileName;
+  S.loaded = true;
   const keys = new Set(Object.keys(S.lang).filter(k => k.startsWith('tag.')).map(k => k.slice(4)));
   S.arts.forEach(a => a.tags.forEach(t => keys.add(t)));
   S.tagList = [...keys].sort((x, y) => (x === 'nsfw') - (y === 'nsfw') || collator.compare(tagName(x), tagName(y)));
@@ -560,8 +561,6 @@ async function loadSite() {
     if (!r.ok) throw new Error('HTTP ' + r.status);
     setData(await r.text(), 'site', '');
   } catch (e) {
-    S.arts = [];
-    S.groups = [];
     showSrcError('Не удалось получить data/arts.json с сайта (' + e.message + '). Откройте страницу с сайта или загрузите файл вручную.');
   }
   rebuild();
@@ -572,7 +571,6 @@ function showSrcError(text) {
   el.textContent = text;
   el.hidden = false;
 }
-
 
 function compute() {
   const live = S.arts.filter(a => !a.deleted);
@@ -675,7 +673,6 @@ function record(a, p, group) {
   return {o, src: a.src};
 }
 
-
 function authorPool() {
   const pool = new Map();
   [...S.arts.filter(a => !a.deleted), ...S.fresh].forEach(a => a.authors.forEach(n => {
@@ -739,6 +736,7 @@ function authorsInput(a, change) {
   const paint = () => {
     sug.replaceChildren(...items.map((v, i) => h('div', {class: i === idx ? 'on' : '', onclick: () => add(v.name)}, h('span', {text: v.name}), h('span', {class: 'mu', text: v.n}))));
     sug.hidden = !items.length;
+    if (!sug.hidden) fitPopup(sug);
   };
   sug.addEventListener('mousedown', e => e.preventDefault());
   input.addEventListener('input', () => {
@@ -778,6 +776,18 @@ function authorsInput(a, change) {
   return box;
 }
 
+function fitPopup(pop) {
+  pop.classList.remove('up');
+  pop.style.maxHeight = '';
+  const base = parseFloat(getComputedStyle(pop).maxHeight);
+  const anchor = pop.parentElement.getBoundingClientRect();
+  const below = Math.min(innerHeight, $('.bar').getBoundingClientRect().top) - anchor.bottom - 8;
+  const above = anchor.top - 8;
+  const up = pop.offsetHeight > below && above > below;
+  pop.classList.toggle('up', up);
+  pop.style.maxHeight = Math.max(120, Math.min(base, up ? above : below)) + 'px';
+}
+
 function closePops(except) {
   document.querySelectorAll('.pop:not([hidden])').forEach(p => { if (p !== except) p.hidden = true; });
 }
@@ -797,6 +807,7 @@ function tagPicker(a, change) {
   btn.addEventListener('click', () => {
     closePops(pop);
     pop.hidden = !pop.hidden;
+    if (!pop.hidden) fitPopup(pop);
   });
   label();
   return h('div', {class: 'dd'}, btn, pop);
@@ -838,7 +849,6 @@ function fields(a, change) {
     h('div', {class: 'lbl', text: 'Дата'}), h('div', {}, date, hint),
     h('div', {class: 'lbl', text: 'Теги'}), tagPicker(a, change));
 }
-
 
 const measure = url => new Promise((resolve, reject) => {
   const img = new Image();
@@ -943,7 +953,6 @@ function notesFor(a, known) {
   return out;
 }
 
-
 function normQuery(q) {
   return lower(q).replace(/(\d+)\s*[x×х*]\s*(\d+)/g, '$1x$2').split(/\s+/).filter(Boolean);
 }
@@ -990,7 +999,6 @@ function rowOf(a) {
       u.notes));
   return u.root;
 }
-
 
 let pending = 0;
 function schedule() {
@@ -1046,9 +1054,9 @@ function refresh() {
   const changes = S.fresh.length + edited + deleted + renamedOld + (S.sortAll ? 1 : 0);
   S.stats = {renamedFresh, renamedOld, edited, deleted, changes, problems};
 
-  $('#srcInfo').textContent = S.arts.length
+  $('#srcInfo').textContent = S.loaded
     ? `${S.from === 'site' ? 'с сайта (data/arts.json)' : 'свой файл ' + S.fileName}, артов: ${S.arts.length}`
-    : (S.from === 'site' ? 'не загружен' : 'пусто');
+    : 'не загружен';
   $('#srcSite').hidden = S.from === 'site';
 
   const parts = [`Новых: ${S.fresh.length}`];
@@ -1057,17 +1065,20 @@ function refresh() {
   if (deleted) parts.push(`удалено: ${deleted}`);
   if (renamedOld) parts.push(`переименовано существующих: ${renamedOld}`);
   $('#barInfo').textContent = parts.join(' · ');
-  $('#dlJson').disabled = !changes || problems > 0;
-  $('#dlAll').disabled = !(S.fresh.length || renamedOld) || problems > 0;
-  $('#dlRen').disabled = !(renamedFresh || renamedOld) || problems > 0;
+  const blocked = problems > 0 || !S.loaded;
+  $('#dlData').disabled = !changes || blocked;
+  $('#dlJson').disabled = !changes || blocked;
+  $('#dlAll').disabled = !(S.fresh.length || renamedOld) || blocked;
+  $('#dlRen').disabled = !(renamedFresh || renamedOld) || blocked;
 
   const sum = [];
+  if (!S.loaded) sum.push(h('div', {class: 'note err', text: 'Скачивание отключено: arts.json не загружен, а без него id и имена файлов посчитать нельзя.'}));
   if (problems) sum.push(h('div', {class: 'note err', text: `Скачивание отключено: исправьте даты (${problems}).`}));
   if (plan.orphans.length) {
     sum.push(h('div', {class: 'note', text: `Эти файлы больше не нужны, удалите их вручную из data/arts: ${plan.orphans.join(', ')}`}));
   }
   if (!sum.length) sum.push(h('div', {class: 'mu', text: 'Предупреждений нет.'}));
-  $('#sum').replaceChildren(...sum, h('div', {id: 'status', class: 'mu', style: 'margin-top:8px'}));
+  $('#sum').replaceChildren(...sum);
 
   if ($('#sortBox').open || S.sortAll) renderSort(plan);
 }
@@ -1102,26 +1113,32 @@ function rebuild() {
   renderFound();
 }
 
+const say = (...kids) => $('#status').replaceChildren(...kids);
 
-async function downloadZip(onlyRenamed) {
+async function downloadZip(kind) {
+  refresh();
   const plan = S.plan;
+  const dir = kind === 'data' ? 'data/arts/' : 'arts/';
   const items = [];
+  if (kind === 'data') {
+    const json = new TextEncoder().encode(serialize(buildOutput(plan)));
+    items.push({name: 'data/arts.json', get: async () => json});
+  }
   S.fresh.forEach(a => {
     const p = plan.res.get(a);
-    if (!onlyRenamed || p.renamed) items.push({name: p.image, get: () => a.file.arrayBuffer()});
+    if (kind !== 'renamed' || p.renamed) items.push({name: dir + p.image, get: () => a.file.arrayBuffer()});
   });
   S.arts.filter(a => !a.deleted && plan.res.get(a).renamed).forEach(a => {
-    items.push({name: plan.res.get(a).image, get: async () => {
+    items.push({name: dir + plan.res.get(a).image, get: async () => {
       const r = await fetch('data/arts/' + encodeURIComponent(a.image), {cache: 'no-store'});
       if (!r.ok) throw new Error(`${a.image}: HTTP ${r.status}`);
       return r.arrayBuffer();
     }});
   });
-  const status = $('#status');
   const files = [];
   const errors = [];
   for (const [i, it] of items.entries()) {
-    status.textContent = `Подготовка архива: ${i + 1} из ${items.length}`;
+    say(`Подготовка архива: ${i + 1} из ${items.length}`);
     try {
       files.push({name: it.name, data: new Uint8Array(await it.get())});
     } catch (e) {
@@ -1129,20 +1146,21 @@ async function downloadZip(onlyRenamed) {
     }
   }
   if (errors.length) {
-    status.replaceChildren(h('div', {class: 'note err', text: 'Архив не создан, не удалось получить файлы: ' + errors.join('; ')}));
+    say(h('div', {class: 'note err', text: 'Архив не создан, не удалось получить файлы: ' + errors.join('; ')}));
     return;
   }
-  save(makeZip(files), onlyRenamed ? 'renders-renamed.zip' : 'renders.zip');
-  status.textContent = `Готово: файлов в архиве ${files.length}`;
+  save(makeZip(files), {all: 'arts.zip', renamed: 'arts-renamed.zip', data: 'data.zip'}[kind]);
+  say(`Готово: файлов в архиве ${files.length}`);
 }
 
-
 $('#dlJson').addEventListener('click', () => {
+  refresh();
   const text = serialize(buildOutput(S.plan));
   save(new Blob([text], {type: 'application/json'}), 'arts.json');
 });
-$('#dlAll').addEventListener('click', () => downloadZip(false));
-$('#dlRen').addEventListener('click', () => downloadZip(true));
+$('#dlData').addEventListener('click', () => downloadZip('data'));
+$('#dlAll').addEventListener('click', () => downloadZip('all'));
+$('#dlRen').addEventListener('click', () => downloadZip('renamed'));
 
 $('#pick').addEventListener('click', () => $('#pickInput').click());
 $('#pickInput').addEventListener('change', e => {
@@ -1223,7 +1241,13 @@ addEventListener('paste', e => {
 document.addEventListener('mousedown', e => {
   document.querySelectorAll('.pop:not([hidden])').forEach(p => { if (!p.parentElement.contains(e.target)) p.hidden = true; });
 });
-addEventListener('keydown', e => { if (e.key === 'Escape') closePops(); });
+addEventListener('keydown', e => {
+  if (e.key !== 'Escape') return;
+  closePops();
+  dragDepth = 0;
+  $('#drop').classList.remove('on');
+});
+addEventListener('resize', () => closePops());
 addEventListener('beforeunload', e => {
   if (S.stats && S.stats.changes) {
     e.preventDefault();
