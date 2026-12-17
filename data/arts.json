@@ -2802,6 +2802,14 @@
       "size": [1, 2],
       "date": "09.23",
       "tags": ["nsfw", "anime"]
+    },
+    {
+      "image": "b092.png",
+      "name": "teto",
+      "authors": ["K1GC"],
+      "size": [2, 4],
+      "date": "16.12.26",
+      "tags": ["anime"]
     }
   ]
 }
