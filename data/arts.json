@@ -2810,6 +2810,14 @@
       "size": [2, 4],
       "date": "16.12.26",
       "tags": ["anime"]
+    },
+    {
+      "image": "b093.png",
+      "name": "Princess Mononoke",
+      "authors": ["TheFullZooMi", "Vladvortex"],
+      "size": [3, 3],
+      "date": "18.12.26",
+      "tags": ["anime", "animals"]
     }
   ]
 }
