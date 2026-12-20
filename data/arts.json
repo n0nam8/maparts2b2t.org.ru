@@ -2183,6 +2183,20 @@
       "authors": ["Dudu"],
       "date": "19.12.26",
       "tags": ["ads"]
+    },
+    {
+      "image": "0313.png",
+      "name": "MapArts",
+      "authors": ["ashvira"],
+      "date": "05.26",
+      "tags": ["ads"]
+    },
+    {
+      "image": "0314.png",
+      "name": "",
+      "authors": ["ashvira"],
+      "date": "05.26",
+      "tags": ["ads"]
     }
   ],
 
@@ -3080,7 +3094,7 @@
       "name": "Егор Летов",
       "authors": ["Fraeroc4ik"],
       "size": [2, 2],
-      "date": "19.12.26",
+      "date": "20.12.26",
       "tags": ["people"]
     },
     {
@@ -3106,6 +3120,22 @@
       "size": [2, 2],
       "date": "02.24",
       "tags": ["people"]
+    },
+    {
+      "image": "b116.png",
+      "name": "USSR",
+      "authors": ["_n0nam3_"],
+      "size": [4, 2],
+      "date": "16.07.24",
+      "tags": ["flags"]
+    },
+    {
+      "image": "b117.png",
+      "name": "",
+      "authors": ["Bad_playerG", "SERGOGX81"],
+      "size": [3, 3],
+      "date": "",
+      "tags": []
     }
   ]
 }
