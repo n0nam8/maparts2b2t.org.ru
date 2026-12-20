@@ -2162,6 +2162,27 @@
       "authors": ["_n0nam3_"],
       "date": "18.07.24",
       "tags": ["ads"]
+    },
+    {
+      "image": "0310.png",
+      "name": "Оуу щит",
+      "authors": ["Dosia", "marunara9"],
+      "date": "",
+      "tags": ["memes"]
+    },
+    {
+      "image": "0311.png",
+      "name": "",
+      "authors": ["Dosia", "marunara9"],
+      "date": "04.22",
+      "tags": ["anime"]
+    },
+    {
+      "image": "0312.png",
+      "name": "Meow team",
+      "authors": ["Dudu"],
+      "date": "19.12.26",
+      "tags": ["ads"]
     }
   ],
 
@@ -3057,9 +3078,9 @@
     {
       "image": "b112.png",
       "name": "Егор Летов",
-      "authors": [],
+      "authors": ["Fraeroc4ik"],
       "size": [2, 2],
-      "date": "",
+      "date": "19.12.26",
       "tags": ["people"]
     },
     {
