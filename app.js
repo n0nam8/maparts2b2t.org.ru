@@ -848,6 +848,7 @@ addEventListener('keydown', e => {
   const open = $$('.dd[open]');
   if (gate.classList.contains('on')) gate.classList.remove('on');
   else if (open.length) open.forEach(d => d.removeAttribute('open'));
+  else if (e.target.matches('input:not([type=checkbox]), textarea')) return;
   else if (curPage === 'art') leaveArt();
   else if (curPage !== 'home') location.hash = '#/';
 });
