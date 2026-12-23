@@ -141,13 +141,6 @@
       "tags": ["ads"]
     },
     {
-      "image": "0021.png",
-      "name": "конкурс мапартов",
-      "authors": ["ashvira"],
-      "date": "05.26",
-      "tags": ["ads"]
-    },
-    {
       "image": "0022.png",
       "name": "скажи EQUI нет",
       "authors": ["itismax1", "Serhiokroko", "OrlaVetrando", "makakaka525252", "MilkiwayChik"],
@@ -2185,15 +2178,8 @@
       "tags": ["ads"]
     },
     {
-      "image": "0313.png",
-      "name": "MapArts",
-      "authors": ["ashvira"],
-      "date": "05.26",
-      "tags": ["ads"]
-    },
-    {
       "image": "0314.png",
-      "name": "",
+      "name": "MapArts",
       "authors": ["ashvira"],
       "date": "05.26",
       "tags": ["ads"]
