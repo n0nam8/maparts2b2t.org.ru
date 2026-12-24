@@ -270,7 +270,7 @@ function route() {
 function home() {
   homeCols = perRow();
   homeAuthCols = authCols();
-  const top = authorRows(D).sort(authorOrder('arts')).slice(0, AUTHORS_SHOWN[homeAuthCols]);
+  const top = authorRows(D).sort(authorOrder('maps')).slice(0, AUTHORS_SHOWN[homeAuthCols]);
 
   const head = (title, more) => `
     <div class="sh">
@@ -286,7 +286,7 @@ function home() {
       ${head('home.authors', '#/authors')}
       <ol class="top" style="--cols:${homeAuthCols}">
         ${top.map(r => `
-          <li><a href="${qs({q: r.name})}">${esc(r.name)}</a><span class="mu">${P('arts', r.arts)}</span></li>`).join('')}
+          <li><a href="${qs({q: r.name})}">${esc(r.name)}</a><span class="mu">${P('maps', shownMaps(r.maps))}</span></li>`).join('')}
       </ol>
     </section>`;
 }
@@ -296,9 +296,18 @@ const authorRows = A => {
   A.forEach(a => a.authors.forEach(n => {
     const r = m[n] || (m[n] = {name: n, arts: 0, maps: 0});
     r.arts++;
-    r.maps += area(a);
+    r.maps += area(a) / a.authors.length;  // maps are split equally between co-authors
   }));
-  return Object.values(m);
+  const rows = Object.values(m);
+  rows.forEach(r => { r.maps = Math.round(r.maps * 1e9) / 1e9; });
+  return rows;
+};
+
+const FRACTIONS = [0, .1, .2, .25, .3, .33, .4, .5, .6, .66, .7, .75, .8, .9, 1];
+const shownMaps = v => {
+  const int = Math.floor(v);
+  const near = FRACTIONS.reduce((x, y) => (Math.abs(v - int - y) < Math.abs(v - int - x) ? y : x));
+  return Math.round((int + near) * 100) / 100 || (v > 0 ? .1 : 0);
 };
 
 const authorOrder = k => {
@@ -310,7 +319,7 @@ const authorOrder = k => {
 const AUTHORS_SHOWN = {1: 9, 2: 8, 3: 9};
 const authCols = () => Math.max(1, Math.min(3, Math.floor(((app.clientWidth - 32) + 8) / 268)));
 
-const AS = {key: 'arts', dir: 'desc'};
+const AS = {key: 'maps', dir: 'desc'};
 
 function authorsPage() {
   const rows = authorRows(D);
@@ -336,15 +345,15 @@ function authorsPage() {
     <h1>${t('nav.authors')}</h1>
     <table class="atable">
       <thead>
-        <tr><th>${t('au.place')}</th><th>${t('au.name')}</th>${th('arts', t('au.arts'))}${th('maps', t('au.maps'))}</tr>
+        <tr><th>${t('au.place')}</th><th>${t('au.name')}</th>${th('maps', t('au.maps'))}${th('arts', t('au.arts'))}</tr>
       </thead>
       <tbody>
         ${ordered.map(r => `
           <tr data-href="${esc(qs({q: r.name}))}">
             <td class="mu">${place.get(r)}</td>
             <td class="nick"><a href="${qs({q: r.name})}">${esc(r.name)}</a></td>
+            <td class="num">${shownMaps(r.maps)}</td>
             <td class="num">${r.arts}</td>
-            <td class="num">${r.maps}</td>
           </tr>`).join('')}
       </tbody>
     </table>`;
