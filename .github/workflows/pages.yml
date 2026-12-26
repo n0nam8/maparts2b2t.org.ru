@@ -35,9 +35,6 @@ jobs:
           for path in glob.glob('data/arts/*.png'):
               with open(path, 'rb') as f:
                   digest = hashlib.sha256(f.read()).hexdigest()
-              if digest in SKIP:
-                  os.remove(path)
-                  continue
               before += os.path.getsize(path)
               oxipng.optimize(path)
               after += os.path.getsize(path)
