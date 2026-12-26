@@ -1,0 +1,52 @@
+name: Deploy site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install oxipng
+        run: pip install --break-system-packages pyoxipng==9.1.1
+
+      - name: Compress images
+        run: |
+          python3 - <<'PY'
+          import glob, hashlib, os, oxipng
+
+          before = after = 0
+          for path in glob.glob('data/arts/*.png'):
+              with open(path, 'rb') as f:
+                  digest = hashlib.sha256(f.read()).hexdigest()
+              if digest in SKIP:
+                  os.remove(path)
+                  continue
+              before += os.path.getsize(path)
+              oxipng.optimize(path)
+              after += os.path.getsize(path)
+          print(f'{before / 2**20:.1f} MB -> {after / 2**20:.1f} MB')
+          PY
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: .
+
+      - id: deployment
+        uses: actions/deploy-pages@v5
