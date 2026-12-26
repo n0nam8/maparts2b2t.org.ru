@@ -3015,7 +3015,7 @@
     {
       "image": "b084.png",
       "name": "Asuka langley",
-      "authors": ["zeref666"],
+      "authors": ["BartGold_TV"],
       "size": [1, 2],
       "date": "12.26",
       "tags": ["nsfw", "anime"]
@@ -3322,6 +3322,30 @@
       "authors": ["Alevet"],
       "size": [1, 2],
       "date": "05.22",
+      "tags": ["people"]
+    },
+    {
+      "image": "b123.png",
+      "name": "",
+      "authors": ["mr_kotik_"],
+      "size": [3, 4],
+      "date": "01.24",
+      "tags": ["anime"]
+    },
+    {
+      "image": "b124.png",
+      "name": "",
+      "authors": ["BartGold_TV"],
+      "size": [2, 3],
+      "date": "12.26",
+      "tags": ["nsfw"]
+    },
+    {
+      "image": "b125.png",
+      "name": "",
+      "authors": ["vethaer"],
+      "size": [2, 1],
+      "date": "03.25",
       "tags": ["people"]
     }
   ]
