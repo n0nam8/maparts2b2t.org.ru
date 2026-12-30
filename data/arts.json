@@ -3015,7 +3015,7 @@
     {
       "image": "b084.png",
       "name": "Asuka langley",
-      "authors": ["BartGold_TV"],
+      "authors": ["zeref666"],
       "size": [1, 2],
       "date": "12.26",
       "tags": ["nsfw", "anime"]
@@ -3347,6 +3347,14 @@
       "size": [2, 1],
       "date": "03.25",
       "tags": ["people"]
+    },
+    {
+      "image": "b126.png",
+      "name": "",
+      "authors": ["XomepG", "kalpak_24"],
+      "size": [4, 3],
+      "date": "07.25",
+      "tags": ["anime"]
     }
   ]
 }
